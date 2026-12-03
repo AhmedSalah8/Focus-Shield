@@ -1,0 +1,793 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  background: #111827;
+  color: #ffffff;
+}
+
+.popup {
+  width: 360px;
+  min-height: 450px;
+
+  padding: 20px;
+}
+
+/* HEADER */
+
+.header {
+  margin-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #1f2937;
+
+  font-size: 22px;
+}
+.icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+
+h1 {
+  margin: 0;
+
+  font-size: 18px;
+}
+
+.brand p {
+  margin: 3px 0 0;
+
+  color: #9ca3af;
+
+  font-size: 12px;
+}
+
+/* PROTECTION */
+
+.protection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px;
+
+  margin-bottom: 24px;
+
+  border-radius: 10px;
+
+  background: #1f2937;
+}
+
+.protection-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 13px;
+}
+
+.indicator {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+}
+
+.indicator.inactive {
+  background: #6b7280;
+}
+
+.master-toggle {
+  border: 0;
+
+  border-radius: 6px;
+
+  padding: 5px 9px;
+
+  background: #22c55e;
+  color: white;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.master-toggle.off {
+  background: #4b5563;
+}
+
+/* SECTION */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 10px;
+}
+
+.section-header h2 {
+  margin: 0;
+
+  font-size: 12px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+
+  color: #9ca3af;
+}
+
+#site-count {
+  color: #6b7280;
+
+  font-size: 11px;
+}
+
+/* SITES */
+
+.sites-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.site {
+  display: flex;
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 10px;
+
+  border-radius: 9px;
+
+  background: #1f2937;
+}
+
+.site-info {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.site-icon {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 7px;
+
+  background: #374151;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.site-name {
+  font-size: 13px;
+}
+
+.site-domain {
+  margin-top: 2px;
+
+  color: #6b7280;
+
+  font-size: 10px;
+}
+
+/* STATUS BUTTON */
+
+.status-button {
+  min-width: 72px;
+
+  border: 0;
+
+  border-radius: 6px;
+
+  padding: 6px 8px;
+
+  cursor: pointer;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+.status-button.blocked {
+  background: #7f1d1d;
+
+  color: #fecaca;
+}
+
+.status-button.active {
+  background: #22c55e;
+
+  color: white;
+}
+
+/* Forced block because the shared daily allowance ran out. Visually
+   distinct from a site the user chose to block, and not clickable. */
+.status-button.locked {
+  background: #450a0a;
+
+  color: #fca5a5;
+
+  cursor: not-allowed;
+
+  opacity: 0.85;
+
+  letter-spacing: 0.3px;
+}
+
+.status-button.locked:hover {
+  background: #450a0a;
+}
+
+/* ADD SITE */
+
+.add-site {
+  width: 100%;
+
+  margin-top: 16px;
+
+  padding: 11px;
+
+  border: 1px dashed #374151;
+
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: #9ca3af;
+
+  cursor: pointer;
+
+  font-size: 12px;
+}
+
+.add-site:hover {
+  background: #1f2937;
+
+  color: white;
+}
+
+.add-site span {
+  margin-right: 5px;
+
+  font-size: 16px;
+}
+
+/* =========================
+   Add Website Modal
+   ========================= */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 330px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #1f2937;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+}
+
+.modal-header p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.close-modal {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.close-modal:hover {
+  color: white;
+}
+
+#add-site-form {
+  display: flex;
+  flex-direction: column;
+}
+
+#add-site-form label {
+  margin-bottom: 6px;
+  color: #d1d5db;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#add-site-form input {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 11px 12px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  outline: none;
+  background: #111827;
+  color: white;
+  font-size: 14px;
+}
+
+#add-site-form input::placeholder {
+  color: #6b7280;
+}
+
+#add-site-form input:focus {
+  border-color: #6366f1;
+}
+
+.form-error {
+  min-height: 18px;
+  margin: -5px 0 10px;
+  color: #f87171;
+  font-size: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cancel-button,
+.save-button {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-button {
+  background: #374151;
+  color: #d1d5db;
+}
+
+.cancel-button:hover {
+  background: #4b5563;
+}
+
+.save-button {
+  background: #6366f1;
+  color: white;
+}
+
+.save-button:hover {
+  background: #4f46e5;
+}
+/* =========================
+   Site Actions
+   ========================= */
+
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.delete-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #374151;
+  color: #9ca3af;
+
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #4b5563;
+  color: white;
+}
+/* =========================
+    Delete Confirmation
+   ========================= */
+
+#delete-modal {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1000;
+}
+
+/* Dark blurred background */
+#delete-modal .modal-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  animation: fadeIn 0.18s ease-out;
+}
+
+/* Modal card */
+#delete-modal .delete-modal-content {
+  position: relative;
+  z-index: 1;
+
+  width: calc(100% - 40px);
+  max-width: 340px;
+
+  padding: 28px 26px 24px;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18), 0 8px 20px rgba(0, 0, 0, 0.08);
+
+  text-align: center;
+
+  animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Close button */
+#delete-modal .modal-close {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+#delete-modal .modal-close:hover {
+  background: #f1f5f9;
+  color: #475569;
+
+  transform: rotate(90deg);
+}
+
+/* Delete icon */
+#delete-modal .delete-icon {
+  width: 64px;
+  height: 64px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: #fff1f2;
+
+  color: #e11d48;
+
+  font-size: 27px;
+
+  box-shadow: inset 0 0 0 1px rgba(225, 29, 72, 0.08);
+
+  animation: iconPop 0.3s 0.05s both;
+}
+
+/* Title */
+#delete-modal .delete-modal-content h2 {
+  margin: 0 0 9px;
+
+  color: #0f172a;
+
+  font-size: 21px;
+  font-weight: 700;
+
+  letter-spacing: -0.3px;
+}
+
+/* Description */
+#delete-modal .delete-modal-content p {
+  margin: 0 auto 25px;
+
+  max-width: 270px;
+
+  color: #64748b;
+
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Buttons */
+#delete-modal .modal-actions {
+  display: flex;
+
+  gap: 10px;
+}
+
+/* Both buttons */
+#delete-modal .modal-actions button {
+  flex: 1;
+
+  height: 42px;
+
+  border: none;
+  border-radius: 11px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+/* Cancel */
+#delete-modal .cancel-button {
+  background: #f1f5f9;
+
+  color: #475569;
+}
+
+#delete-modal .cancel-button:hover {
+  background: #e2e8f0;
+
+  transform: translateY(-1px);
+}
+
+/* Delete */
+#delete-modal .delete-confirm-button {
+  background: #ef4444;
+
+  color: #ffffff;
+
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.22);
+}
+
+#delete-modal .delete-confirm-button:hover {
+  background: #dc2626;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 14px rgba(239, 68, 68, 0.28);
+}
+
+#delete-modal .modal-actions button:active {
+  transform: translateY(0);
+}
+#delete-modal.hidden {
+  display: none;
+}
+/* =========================
+   Animations
+   ========================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iconPop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* --- Time Limit Widget Scoped Styles --- */
+.timer-widget {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 10px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Widget is hidden until the user unblocks a site — no point
+   showing a countdown for a feature that isn't in play yet. */
+.timer-widget.hidden {
+  display: none;
+}
+
+.timer-widget.timer-widget-enter {
+  animation: timerWidgetIn 0.28s ease-out;
+}
+
+@keyframes timerWidgetIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.timer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.timer-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.badge-active {
+  background: #dcfce7;
+  color: #166534;
+}
+.badge-emergency {
+  background: #ffedd5;
+  color: #9a3412;
+}
+.badge-blocked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.timer-display-box {
+  text-align: center;
+  margin: 8px 0;
+}
+
+#timer-countdown {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #0f172a;
+}
+
+.timer-subtitle {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.btn-emergency {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background-color: #f97316;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-emergency:disabled {
+  background-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.timer-info {
+  font-size: 10px;
+  color: #94a3b8;
+  text-align: center;
+  margin: 6px 0 0 0;
+}

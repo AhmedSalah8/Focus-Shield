@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Shield</title>
+    <link rel="stylesheet" href="blocked.css" />
+  </head>
+  <body>
+    <main class="card">
+      <div class="site-row">
+        <span id="site-icon" class="site-icon" aria-hidden="true">•</span>
+        <span id="site-name" class="site-name">This site</span>
+      </div>
+
+      <h1 id="headline">Stay Focused!</h1>
+      <p id="subline" class="subline">
+        This page is blocked by your Focus Shield extension.
+      </p>
+
+      <div id="meter" class="meter" hidden>
+        <div class="meter-track">
+          <div id="meter-fill" class="meter-fill"></div>
+        </div>
+        <div class="meter-labels">
+          <span id="meter-used"></span>
+          <span id="meter-total"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="back-button" class="btn btn-primary">Back to work</button>
+        <button id="emergency-button" class="btn btn-emergency" hidden>
+          Use one-time pass
+        </button>
+      </div>
+
+      <p id="note" class="note" hidden></p>
+    </main>
+
+    <script src="blocked.js"></script>
+  </body>
+</html>

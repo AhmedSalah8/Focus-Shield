@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Shield</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="header">
+        <div class="brand">
+          <div class="brand-icon">
+            <img src="/icon.png" alt="icon" class="icon" />
+          </div>
+          <div>
+            <h1>Focus Shield</h1>
+            <p>Your distraction shield</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="protection">
+        <div class="protection-info">
+          <span id="protection-indicator" class="indicator active"></span>
+          <span id="protection-text">Protection Active</span>
+        </div>
+      </section>
+      <!-- ======================================================= -->
+      <!-- DAILY TIME LIMIT & EMERGENCY PASS WIDGET               -->
+      <!-- ======================================================= -->
+      <div id="social-timer-widget" class="timer-widget">
+        <div class="timer-header">
+          <span class="timer-title">Social Pass</span>
+          <span id="timer-status-badge" class="badge badge-active"
+            >30m Active</span
+          >
+        </div>
+
+        <div class="timer-display-box">
+          <span id="timer-countdown">30:00</span>
+          <small class="timer-subtitle">remaining today</small>
+        </div>
+
+        <button id="claim-emergency-btn" class="btn-emergency" disabled>
+          Claim +15m Emergency
+        </button>
+
+        <p id="timer-info-text" class="timer-info">
+          Pass resets daily at midnight.
+        </p>
+      </div>
+      <section class="sites-section">
+        <div class="section-header">
+          <h2>Social Media</h2>
+          <span id="site-count">0 blocked</span>
+        </div>
+
+        <div id="sites-list" class="sites-list"></div>
+      </section>
+
+      <button id="add-site" class="add-site">
+        <span>+</span>
+        Add another website
+      </button>
+
+      <!-- Add Website Modal -->
+      <div id="add-site-modal" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <h2>Add Website</h2>
+              <p>Block a website that distracts you.</p>
+            </div>
+
+            <button id="close-modal" class="close-modal">×</button>
+          </div>
+
+          <form id="add-site-form">
+            <label for="site-name"> Website name </label>
+
+            <input
+              id="site-name"
+              type="text"
+              placeholder="Netflix"
+              autocomplete="off"
+              required
+            />
+
+            <label for="site-domain"> Website domain </label>
+
+            <input
+              id="site-domain"
+              type="text"
+              placeholder="netflix.com"
+              autocomplete="off"
+              required
+            />
+
+            <p id="form-error" class="form-error"></p>
+
+            <div class="form-actions">
+              <button type="button" id="cancel-add" class="cancel-button">
+                Cancel
+              </button>
+
+              <button type="submit" class="save-button">Add Website</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- Delete Confirmation Modal -->
+      <div id="delete-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+
+        <div class="modal-content delete-modal-content">
+          <button id="close-delete-modal" class="modal-close">×</button>
+
+          <div class="delete-icon">🗑️</div>
+
+          <h2>Delete website?</h2>
+
+          <p id="delete-message">
+            Are you sure you want to remove this website from Focus Shield?
+          </p>
+
+          <div class="modal-actions">
+            <button id="cancel-delete" class="cancel-button">Cancel</button>
+
+            <button id="confirm-delete" class="delete-confirm-button">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Temporary Access Modal -->
+      <div id="access-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+
+        <div class="modal-content access-modal-content">
+          <button id="close-access-modal" class="modal-close">×</button>
+
+          <div class="access-icon">⏱️</div>
+
+          <h2>Allow temporary access</h2>
+
+          <p id="access-message">
+            How long do you want to access this website?
+          </p>
+
+          <div class="duration-options">
+            <button class="duration-button" data-duration="15">15 min</button>
+
+            <button class="duration-button" data-duration="30">30 min</button>
+
+            <button class="duration-button selected" data-duration="60">
+              1 hour
+            </button>
+
+            <button class="duration-button" data-duration="120">2 hours</button>
+          </div>
+
+          <div class="modal-actions">
+            <button id="cancel-access" class="cancel-button">Cancel</button>
+
+            <button id="confirm-access" class="access-confirm-button">
+              Allow
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../api.js"></script>
+    <script src="../data/sites.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
